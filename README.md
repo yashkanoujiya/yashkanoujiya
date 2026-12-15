@@ -1,6 +1,8 @@
 # Hi, I’m Yash.
 
-I build full-stack applications for digital investigations. I’m especially interested in how software can show reviewers **what changed in a file, what the system checked, and where human judgment is still needed.**
+I’m a **data analyst and software developer** with a focus on **data science**. I write Python code to explore datasets, test ideas, and build tools that help people understand the results.
+
+In my digital forensics work, I look at where image analysis succeeds, which edits it misses, and how often it flags an original image by mistake.
 
 [Featured project](https://github.com/yashkanoujiya/EvidenceVault-AI) · [Image analysis benchmark](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md) · [All repositories](https://github.com/yashkanoujiya?tab=repositories)
 
