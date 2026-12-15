@@ -2,7 +2,7 @@
 
 I use **Python** to study how well software performs on real data. I’m especially interested in computer vision and the mistakes a single accuracy figure can hide.
 
-[Featured project](https://github.com/yashkanoujiya/EvidenceVault-AI)  ·  [Benchmark methods](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md)  ·  [Browse repositories](https://github.com/yashkanoujiya?tab=repositories)
+[Connect on LinkedIn](https://www.linkedin.com/in/yash-kanoujiya-552780253/)  ·  [Featured project](https://github.com/yashkanoujiya/EvidenceVault-AI)  ·  [Benchmark methods](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md)  ·  [Browse repositories](https://github.com/yashkanoujiya?tab=repositories)
 
 ## What happens when an image detector flags everything?
 
