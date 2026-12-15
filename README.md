@@ -1,36 +1,34 @@
-# Hi, I’m Yash.
+![Yash Kanoujiya • Data Analyst and Software Developer](./portfolio.svg)
 
-I’m a **data analyst and software developer** with a focus on **data science**. I write Python code to explore datasets, test ideas, and build tools that help people understand the results.
+I use **Python** to study how well software performs on real data. I’m especially interested in computer vision and the mistakes a single accuracy figure can hide.
 
-In my digital forensics work, I look at where image analysis succeeds, which edits it misses, and how often it flags an original image by mistake.
+[Featured project](https://github.com/yashkanoujiya/EvidenceVault-AI)  ·  [Benchmark methods](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md)  ·  [Browse repositories](https://github.com/yashkanoujiya?tab=repositories)
 
-[Featured project](https://github.com/yashkanoujiya/EvidenceVault-AI) · [Image analysis benchmark](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md) · [All repositories](https://github.com/yashkanoujiya?tab=repositories)
+## What happens when an image detector flags everything?
 
-## [EvidenceVault AI](https://github.com/yashkanoujiya/EvidenceVault-AI)
+My first scoring rule caught all 110 edited photographs in MICC-F220. It also flagged **every original**. I removed the score from the app and built a narrower OpenCV check for regions copied within a photograph.
 
-An investigation workspace that brings encrypted file storage, custody records and media analysis into one case history.
+| On the same 220 images | First rule | Repeated-region check |
+| --- | ---: | ---: |
+| Edits detected | 110 / 110 | 104 / 110 |
+| Originals flagged by mistake | 110 / 110 | 17 / 110 |
+| Edits missed | 0 | 6 |
 
-One design decision shaped this project. A file can match its recorded hash and still contain an edited image. I separated **file integrity** from **content review** so a successful hash check can’t hide a failed analysis.
+That means **93 fewer false alarms** at the cost of six missed edits. I used this dataset during development. My next step is to evaluate the detector on an independent collection.
 
-### Explore the work
+[Read the analysis](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md) · [Explore the Python code](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/ai-module/app/services/regions.py) · [Reproduce the benchmark](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/ai-module/benchmark_micc.py)
 
-| Area | What I built | Code |
-| --- | --- | --- |
-| **Web application** | Case management, file intake and downloadable PDF reports | [Angular & TypeScript](https://github.com/yashkanoujiya/EvidenceVault-AI/tree/main/frontend/src/app/features) |
-| **Backend** | A background worker that tracks analysis and registration independently | [Node.js & MongoDB](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/backend/src/services/evidence.worker.js) |
-| **Computer vision** | A detector that looks for repeated regions in photographs | [Python & OpenCV](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/ai-module/app/services/regions.py) |
-| **Media processing** | Local speech transcription, scanned document OCR and video frame sampling | [Python & FastAPI](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/ai-module/app/services/media.py) |
-| **Integrity checks** | A registry for comparing a file’s SHA-256 hash with a recorded value | [Solidity & Hardhat](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/blockchain/contracts/EvidenceRegistry.sol) |
+## Featured project · [EvidenceVault AI](https://github.com/yashkanoujiya/EvidenceVault-AI)
 
-### What testing changed
+I built a research workspace for following a file from upload to review. A file can match its recorded hash even if someone edited it before upload, so the app tracks file integrity and content analysis separately.
 
-The first image scoring rule flagged every original in a 220-image benchmark. I removed the rating from the interface and reports, then built a narrower check for copy-move edits. On the same dataset it caught **104 of 110 edits**, missed six, and flagged 17 originals. [See the experiment and its limits →](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md)
+[![EvidenceVault AI report from a synthetic inspection case](https://raw.githubusercontent.com/yashkanoujiya/EvidenceVault-AI/main/docs/report.png)](https://github.com/yashkanoujiya/EvidenceVault-AI#first-investigation)
 
-### Project progress
+| My work | Tools and examples |
+| --- | --- |
+| Data analysis | [Python, labeled data, sensitivity, specificity and error analysis](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/docs/evaluation.md) |
+| Computer vision | [OpenCV, feature matching, OCR and video sampling](https://github.com/yashkanoujiya/EvidenceVault-AI/tree/main/ai-module/app/services) |
+| Application development | [Angular and TypeScript](https://github.com/yashkanoujiya/EvidenceVault-AI/tree/main/frontend/src/app) · [Node.js and MongoDB](https://github.com/yashkanoujiya/EvidenceVault-AI/tree/main/backend/src) · [FastAPI](https://github.com/yashkanoujiya/EvidenceVault-AI/tree/main/ai-module/app) |
+| Testing | [Browser workflow with synthetic records](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/tests/e2e/browser.cjs) · [GitHub Actions](https://github.com/yashkanoujiya/EvidenceVault-AI/actions) |
 
-- [x] Trace a file from upload through analysis to a PDF report.
-- [x] Run speech recognition and document extraction locally.
-- [x] Check the complete workflow in Chrome with a temporary database and blockchain.
-- [ ] Evaluate the image detector on a second dataset with different editing techniques.
-
-[Run the project locally](https://github.com/yashkanoujiya/EvidenceVault-AI#quick-start) · [Browse the end-to-end test](https://github.com/yashkanoujiya/EvidenceVault-AI/blob/main/tests/e2e/browser.cjs) · [View recent commits](https://github.com/yashkanoujiya/EvidenceVault-AI/commits/main/)
+[Run the project locally](https://github.com/yashkanoujiya/EvidenceVault-AI#quick-start) · [Discuss a result or suggest a test case](https://github.com/yashkanoujiya/EvidenceVault-AI/issues)
